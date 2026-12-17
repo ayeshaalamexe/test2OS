@@ -1,0 +1,106 @@
+===== Worked examples =====
+[IA-32] address 0x3025
+  Linear address = 0x403025
+  TLB MISS
+  Level 1 index = 1
+  Level 2 index = 3
+  Physical address = 0x7025
+
+[IA-32] address 0x3FFF
+  Linear address = 0x403FFF
+  TLB HIT
+  Physical address = 0x7FFF
+
+[IA-32] address 0x100000
+  SEGMENT FAULT: offset is above the limit
+
+[IA-32] address 0x0
+  Linear address = 0x400000
+  TLB MISS
+  Level 1 index = 1
+  Level 2 index = 0
+  PAGE FAULT at level 2
+
+[PAE] address 0x3025
+  Linear address = 0x403025
+  TLB MISS
+  Level 1 index = 0
+  Level 2 index = 2
+  Level 3 index = 3
+  Physical address = 0x5ABCDE025
+
+[PAE] address 0x3026
+  Linear address = 0x403026
+  TLB HIT
+  Physical address = 0x5ABCDE026
+
+[x86-64] address 0x7F1234567ABC
+  TLB MISS
+  Level 1 index = 254
+  Level 2 index = 72
+  Level 3 index = 418
+  Level 4 index = 359
+  Physical address = 0x1A2B3CABC
+
+[x86-64] address 0x7F1234567DEF
+  TLB HIT
+  Physical address = 0x1A2B3CDEF
+
+[x86-64] address 0x7F9999999000
+  TLB MISS
+  Level 1 index = 255
+  PAGE FAULT at level 1
+
+TLB hits = 3, misses = 5
+
+TLB size experiment (8 pages used again and again)
+  TLB size  2 -> hit ratio 22.5%
+  TLB size  4 -> hit ratio 82.5%
+  TLB size  8 -> hit ratio 90.0%
+  TLB size 16 -> hit ratio 90.0%
+
+Enter mode (1=IA-32, 2=PAE, 3=x86-64) and hex address, 0 to exit: 
+[IA-32] address 0x3025
+  Linear address = 0x403025
+  TLB MISS
+  Level 1 index = 1
+  Level 2 index = 3
+  Physical address = 0x7025
+
+Enter mode and hex address, 0 to exit: 
+[IA-32] address 0x3FFF
+  Linear address = 0x403FFF
+  TLB HIT
+  Physical address = 0x7FFF
+
+Enter mode and hex address, 0 to exit: 
+[IA-32] address 0x100000
+  SEGMENT FAULT: offset is above the limit
+
+Enter mode and hex address, 0 to exit: 
+[IA-32] address 0x0
+  Linear address = 0x400000
+  TLB MISS
+  Level 1 index = 1
+  Level 2 index = 0
+  PAGE FAULT at level 2
+
+Enter mode and hex address, 0 to exit: 
+[PAE] address 0x3025
+  Linear address = 0x403025
+  TLB MISS
+  Level 1 index = 0
+  Level 2 index = 2
+  Level 3 index = 3
+  Physical address = 0x5ABCDE025
+
+Enter mode and hex address, 0 to exit: 
+[x86-64] address 0x7F1234567ABC
+  TLB MISS
+  Level 1 index = 254
+  Level 2 index = 72
+  Level 3 index = 418
+  Level 4 index = 359
+  Physical address = 0x1A2B3CABC
+
+Enter mode and hex address, 0 to exit: 
